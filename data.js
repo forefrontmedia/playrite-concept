@@ -1,0 +1,62 @@
+// Projects: every finished photo is listed in photos.js (written by build.py). Titles never name a customer.
+const PROJECTS = {
+  lakefront: {t:"Lakefront gardens and pool", k:"Lawns and pools", c:34717, d:"Turf runs between the garden walls, down the steps and right up to the pool."},
+  lake:      {t:"Lake house pool deck", k:"Lawns and pools", c:35049, d:"Turf set between large pavers, with the pool looking over the water."},
+  evening:   {t:"Paver grid at dusk", k:"Lawns and pools", c:34466, d:"Strips of turf between pavers, all the way out to the pool."},
+  stone:     {t:"White brick home and pool", k:"Lawns and pools", c:34985, d:"Turf cut to the edge of the pool coping."},
+  view:      {t:"Infinity pool with a view", k:"Lawns and pools", c:34817, d:"Turf and pavers around a pool that drops off toward the hills."},
+  pavilion:  {t:"Stone home and pool pavilion", k:"Lawns and pools", c:34630, d:"Lawn turf between the house, the pool and the pavilion."},
+  courtyard: {t:"Courtyard lap pool", k:"Lawns and pools", c:34681, d:"A long pool in a walled courtyard, framed in turf."},
+  brick:     {t:"Brick home and pool", k:"Lawns and pools", c:34429, d:"Turf and stone around the pool, inside the fence."},
+  green:     {t:"Backyard putting green", k:"Putting greens", c:34605, d:"The crew putting in a backyard green."},
+  terrace:   {t:"Putting green by the pool", k:"Putting greens", c:34865, d:"A practice green a few steps from the water."},
+  field:     {t:"School football field", k:"Sports fields", c:34502, d:"A full field with lettered end zones and yard lines."},
+  hotel:     {t:"Hotel lawns and courtyard", k:"Businesses", c:34569, d:"Open lawns outside, soft seating areas in the courtyard."},
+  foodhall:  {t:"Food hall lawn", k:"Businesses", c:34837, d:"A gathering lawn in front of an outdoor stage."},
+  garden:    {t:"Brewery beer garden", k:"Businesses", c:34774, d:"Picnic tables and cornhole boards on turf."}
+};
+// Finished videos. s = has sound worth hearing.
+const FILMS = [
+  [27381,"A green, a bunker and a riverbed in one yard","Putting greens",1],[27108,"Two tiers, two fringes and lit cups","Putting greens",1],
+  [27118,"Finishing a big chipping green","Putting greens",1],[27351,"Phase two for a repeat customer","Putting greens",1],
+  [27866,"A putting green on a downtown roof","Putting greens",1],[27720,"Crew and materials on a new green","Putting greens",1],
+  [27450,"Custom green, start to finish","Putting greens",0],[27565,"A green in the mountains","Putting greens",0],[27487,"Tearing out an old green","Putting greens",0],
+  [7359,"Lakefront gardens from the air","Lawns and pools",0],[27130,"Courtyard and lap pool","Lawns and pools",0],[27548,"New turf around the pool","Lawns and pools",0],
+  [28074,"Infinity pool install","Lawns and pools",0],[28125,"Turf goes in beside a new pool","Lawns and pools",0],[27398,"The softest turf we carry, on the water","Lawns and pools",1],
+  [28132,"What the warranty covers","Lawns and pools",1],[27127,"Truck, crew and a lake house","Lawns and pools",0],[27100,"River house in the fall","Lawns and pools",0],[27123,"A lawn and an orange bocce court","Lawns and pools",1],
+  [27581,"Football field, torn out and rebuilt","Sports fields",0],[27372,"Three days later, it's green","Sports fields",0],[27853,"Turfing an indoor facility","Sports fields",0],
+  [99460,"Kennel yard install","Dogs",0],[27392,"Grading and packing the base","Businesses",0],[27482,"A dog park inside a parking garage","Dogs",1],[27112,"Working with homeowners and contractors","Businesses",1],
+  [28069,"Turf at a resort pool","Businesses",1],[27808,"Restaurant patio","Businesses",0],[27985,"Beer garden and cornhole","Businesses",0],[27128,"Hotel courtyard from above","Businesses",0],
+  [28000,"Resort pool and grotto","Businesses",0],[27912,"Golf club pavilion","Businesses",0],[28126,"How long turf holds up","Businesses",1],[27119,"Covered patio install","Businesses",0]
+];
+const APPS = [
+  {id:"putting-greens",n:"Putting greens",img:"p/terrace-34865.webp",h:"A putting green shaped to your yard",
+   p:["Tell us how you play and we'll draw the green around it. We've built them with two tiers, two heights of fringe, sunken bunkers and cups that light up after dark.",
+      "We build them in backyards, inside homes and offices, and for golf facilities. Putting turf is filled with sand and made for ball roll. It's a different product from lawn turf."],
+   price:"$18 to $25 a square foot is typical.",cost:"Size, slopes, fringe, number of cups, drainage and how much digging the yard needs.",care:"Blow off leaves, brush it now and then, and check the sand.",
+   k:["Putting greens"],q:["Playrite delivers a putting surface that resembles a high quality grass green. The difference is that their surface remains the same the entire year, irrespective of weather.","David Leadbetter, golf instructor"]},
+  {id:"lawns",n:"Lawns and pools",img:"p/lake-35049.webp",h:"A lawn you never have to mow",
+   p:["Turf works around pools, in the strips between pavers and in side yards where grass won't grow.",
+      "We cut it tight to stone, pavers and planting beds. One caution: keep open flame, embers and grills off it. If you want a fire pit, we'll plan the layout around it."],
+   price:"$8 to $15 a square foot is typical.",cost:"Size, access for equipment, drainage, edging and which turf you pick.",care:"A leaf blower does most of it. Rinse spills with a hose.",k:["Lawns and pools"]},
+  {id:"dogs",n:"Dogs and pets",img:"v/v99460.jpg",h:"Turf for dog runs and kennels",
+   p:["Dogs dig, run the fence line and wear grass down to dirt. Pet turf holds up to claws, and rain and urine drain through it into the base.",
+      "You'll still need to pick up waste and hose it down. We've built backyard runs, kennel yards and a dog park inside a parking garage."],
+   price:"Priced after we see the space.",cost:"Size, indoors or out, drainage, and what's there now.",care:"Pick up waste and rinse often, more so where several dogs share it.",k:["Dogs"]},
+  {id:"playgrounds",n:"Playgrounds",img:"p/playground.webp",h:"Playgrounds that start with the fall zone",
+   p:["We look at the equipment and how far a child could fall, then choose the base and padding to suit.",
+      "We build for backyards, preschools, schools and parks. Ask us for the test paperwork on the system we recommend."],
+   price:"Priced after we see the space.",cost:"Size, equipment height, padding, drainage and edging.",care:"Clear debris and check high traffic spots.",k:[]},
+  {id:"tee-lines",n:"Tee lines and hitting mats",img:"p/range.webp",h:"Tee lines that stay open all winter",
+   p:["EZTee® lets a range keep golfers hitting from the same spot without moving tees or waiting on reseeding. It goes over concrete or a prepared natural base.",
+      "We install it at golf courses, clubs, schools and private practice areas."],
+   price:"Priced after we see the site.",cost:"Length of the line, the base and how much play it gets.",care:"Clear debris and check the hitting spots for wear.",k:[]},
+  {id:"indoor",n:"Indoor turf",img:"v/v27853.jpg",h:"Turf for gyms, golf rooms and indoor fields",
+   p:["A sled lane, an indoor soccer floor and a golf room each need a different turf and a different amount of cushion, so we start with what you'll do on it.",
+      "The condition of the floor you have now affects the price, so we check that first."],
+   price:"Priced after we see the floor.",cost:"Size, floor condition, padding, seams and markings.",care:"Keep it clear of debris and check the seams.",k:["Sports fields"]},
+  {id:"fields",n:"Sports fields",img:"p/field-34502.webp",h:"Fields built for a full season of games",
+   p:["We build football, soccer, baseball, lacrosse and field hockey fields, and we restore worn ones.",
+      "Already have turf that's flat or faded? We'll look at it and tell you if it needs grooming, repair or replacing."],
+   price:"Priced after a field assessment.",cost:"Field size, base and drainage, turf and infill, markings and logos.",care:"Groom it, check infill depth and inspect seams. How often depends on how hard it's played.",k:["Sports fields"]}
+];
