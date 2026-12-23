@@ -1,4 +1,3 @@
-// Projects: every finished photo is listed in photos.js (written by build.py). Titles never name a customer.
 const PROJECTS = {
   lakefront: {t:"Lakefront gardens and pool", k:"Lawns and pools", c:34717, d:"Turf runs between the garden walls, down the steps and right up to the pool."},
   lake:      {t:"Lake house pool deck", k:"Lawns and pools", c:35049, d:"Turf set between large pavers, with the pool looking over the water."},
@@ -15,7 +14,6 @@ const PROJECTS = {
   foodhall:  {t:"Food hall lawn", k:"Businesses", c:34837, d:"A gathering lawn in front of an outdoor stage."},
   garden:    {t:"Brewery beer garden", k:"Businesses", c:34774, d:"Picnic tables and cornhole boards on turf."}
 };
-// Finished videos. s = has sound worth hearing.
 const FILMS = [
   [27381,"A green, a bunker and a riverbed in one yard","Putting greens",1],[27108,"Two tiers, two fringes and lit cups","Putting greens",1],
   [27118,"Finishing a big chipping green","Putting greens",1],[27351,"Phase two for a repeat customer","Putting greens",1],

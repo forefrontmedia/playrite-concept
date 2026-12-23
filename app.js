@@ -1,6 +1,5 @@
 {
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
-// Photos arrive in groups of 14: pic("lake",20) loads b/lake-1.js once and returns that photo.
 const packs={},done={};window.PIX=(s,g,d)=>done[s+"-"+g](d.map(x=>"data:image/webp;base64,"+x));
 const pack=k=>packs[k]||=new Promise((ok,no)=>{done[k]=ok;const e=document.createElement("script");e.src=`b/${k}.js`;e.onerror=()=>{delete packs[k];no()};document.head.append(e)});
 const pic=(s,i)=>pack(s+"-"+Math.floor(i/14)).then(d=>d[i%14]);
